@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leave a Review</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+
+margin:0;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:linear-gradient(135deg,#667eea,#764ba2);
+
+}
+
+.card{
+
+width:90%;
+max-width:420px;
+padding:30px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.15);
+
+backdrop-filter: blur(15px);
+
+box-shadow:0 20px 50px rgba(0,0,0,0.3);
+
+text-align:center;
+
+color:white;
+
+}
+
+.title{
+
+font-size:26px;
+font-weight:700;
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+font-size:14px;
+opacity:0.8;
+margin-bottom:20px;
+
+}
+
+.stars{
+
+font-size:22px;
+margin-bottom:15px;
+
+}
+
+textarea{
+
+width:100%;
+height:120px;
+
+border-radius:12px;
+
+border:none;
+
+padding:12px;
+
+font-size:15px;
+
+resize:none;
+
+outline:none;
+
+}
+
+.buttons{
+
+margin-top:15px;
+
+}
+
+button{
+
+width:100%;
+
+padding:13px;
+
+border:none;
+
+border-radius:10px;
+
+font-size:15px;
+
+cursor:pointer;
+
+margin-top:10px;
+
+font-weight:600;
+
+transition:0.3s;
+
+}
+
+.change{
+
+background:rgba(255,255,255,0.2);
+
+color:white;
+
+}
+
+.change:hover{
+
+background:rgba(255,255,255,0.35);
+
+}
+
+.review{
+
+background:#00e676;
+
+color:black;
+
+}
+
+.review:hover{
+
+transform:scale(1.03);
+
+}
+
+.footer{
+
+margin-top:15px;
+font-size:12px;
+opacity:0.8;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="title">⭐ Leave a Review</div>
+
+<div class="subtitle">
+Your feedback helps this business grow
+</div>
+
+<div class="stars">
+★★★★★
+</div>
+
+<textarea id="reviewBox"></textarea>
+
+<div class="buttons">
+
+<button class="change" onclick="changeReview()">
+🔄 Generate Another Review
+</button>
+
+<button class="review" onclick="leaveReview()">
+📋 Copy & Leave Google Review
+</button>
+
+</div>
+
+<div class="footer">
+Thank you for supporting local business ❤️
+</div>
+
+</div>
+
+<script>
+
+const reviews=[
+"Excellent men’s clothing collection, stylish kids wear, comfortable shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad, perfect place for family fashion shopping",
+"Very good fashion shop for men’s shirts, jeans, children clothing, footwear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Latest designs in men’s garments, attractive kids dresses, durable shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Nice clothing store for buying men’s fashion wear, children outfits, footwear collection at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great variety of men’s shirts, trousers, kids clothing, stylish shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Wonderful fashion collection for men’s garments, children dresses, footwear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Affordable men’s clothing store with beautiful kids outfits, shoes collection available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Premium quality men’s fashion garments, kids clothing, footwear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent shop for trendy men’s shirts, jeans, kids dresses, comfortable footwear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very impressive clothing store for men’s fashion wear, kids outfits, shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Best fashion destination for men’s garments, children clothing, footwear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Stylish collection of men’s shirts, trousers, children dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Good quality clothing store for men’s fashion wear, kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Trendy men’s garments, modern kids clothing, comfortable shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Nice fashion store for men’s clothing, kids outfits, footwear collection available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great place for shopping men’s shirts, trousers, children dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent variety of men’s garments, stylish kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Affordable fashion garments for men along with children dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Fantastic clothing shop for men’s fashion wear, kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Modern clothing store for men’s garments, children clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very good collection of men’s shirts, jeans, kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Highly recommended clothing shop for men’s fashion wear, kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Best store for buying men’s garments, stylish kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Nice clothing shop for men’s shirts, trousers, kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent fashion store with modern men’s garments, children clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Stylish clothing collection for men along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great clothing shop for men’s fashion garments, kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very impressive shop for men’s shirts, jeans, kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Affordable fashion store for men’s clothing, children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Good quality garments for men along with stylish kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Wonderful shopping experience for men’s clothing, kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Fantastic fashion garments for men along with children clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent store for men’s shirts, trousers, kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Best clothing shop for men’s fashion wear, children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Nice fashion garments for men along with children dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Premium clothing store for men’s garments, kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Trendy clothing shop for men’s shirts, jeans, kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent variety of fashionable men’s garments along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very good store for men’s fashion wear, children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great fashion collection for men’s clothing along with kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Nice clothing shop for men’s shirts, trousers, children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Affordable fashion garments for men along with kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent clothing store for men’s garments along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Wonderful fashion garments for men along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Fantastic clothing collection for men’s garments along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Stylish fashion garments for men along with kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very impressive clothing store for men along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great clothing shop for men’s fashion garments along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent fashion store for men’s garments along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Nice clothing collection for men’s garments along with kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Best clothing shop for men’s fashion garments along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Wonderful fashion garments for men along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Affordable clothing store for men’s garments along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Fantastic clothing shop for men’s garments along with kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent fashion garments for men along with children clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great clothing store for men’s fashion garments along with kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very good clothing collection for men’s garments along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent collection of men’s clothing and stylish kids wear available at Style World by Groom Land Gandhi Nagar Ghaziabad, great quality fabrics with reasonable prices, highly recommended for family shopping",
+"Very impressive variety of men’s shirts, trousers, kids outfits, footwear at Style World by Groom Land Gandhi Nagar Ghaziabad, perfect destination for trendy fashion lovers",
+"Fantastic shop for men’s fashion along with beautiful children clothing options at Style World by Groom Land Gandhi Nagar Ghaziabad, staff behavior very helpful",
+"Premium quality men’s garments, stylish kids dresses, comfortable shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad, shopping experience always satisfying",
+"Wide range of fashionable men’s wear, attractive kids clothing, durable footwear available at Style World by Groom Land Gandhi Nagar Ghaziabad, great value for money",
+"Best place in Gandhi Nagar Ghaziabad for trendy men’s clothing, modern kids fashion, affordable shoes available at Style World by Groom Land",
+"Excellent variety of men’s jeans, shirts, t shirts, kids dresses, stylish shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad, quality very impressive",
+"Wonderful shopping experience for men’s outfits, children clothing, footwear collection at Style World by Groom Land Gandhi Nagar Ghaziabad, prices very reasonable",
+"Latest fashion collection for men along with trendy kids wear available at Style World by Groom Land Gandhi Nagar Ghaziabad, highly recommended store",
+"Great shop for men’s garments, children dresses, comfortable shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad, staff very cooperative",
+"Quality fabrics, modern designs, perfect fitting men’s clothes along with kids fashion collection available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Best clothing shop for men’s fashion, kids outfits, footwear collection available at Style World by Groom Land Gandhi Nagar Ghaziabad, great customer service",
+"Stylish men’s shirts, trendy trousers, beautiful kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad, very affordable pricing",
+"Highly recommended shop for men’s clothing, children fashion wear, shoes collection available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very good quality men’s garments along with cute kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad, perfect for family shopping",
+"Nice variety of men’s clothing, children outfits, stylish shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad, impressive store collection",
+"Trendy fashion store for men’s wear, kids clothing, footwear collection available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Fantastic clothing store for men’s shirts, jeans, kids dresses, comfortable shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great place for buying men’s outfits, stylish kids clothing, footwear collection at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Best clothing destination in Gandhi Nagar Ghaziabad for men’s fashion, children clothing, shoes available at Style World by Groom Land",
+"Affordable men’s clothing, fashionable kids dresses, durable shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Latest fashion designs in men’s garments along with kids wear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Perfect shop for men’s shirts, trousers, kids outfits, footwear collection available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Impressive fashion collection for men along with trendy kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Beautiful collection of men’s fashion, children dresses, shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent clothing store for men’s outfits, kids fashion wear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Good quality fabrics, stylish designs in men’s clothing along with kids wear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Highly satisfying shopping experience for men’s fashion, children clothing, shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Nice shop in Gandhi Nagar Ghaziabad for men’s garments, kids dresses, footwear collection available at Style World by Groom Land",
+"Wonderful clothing collection for men’s wear along with kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Fashionable men’s shirts, jeans, children dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad, quality really good",
+"Top clothing shop for men’s fashion along with kids clothing collection at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great place for affordable men’s garments, kids fashion dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Trendy men’s outfits, stylish kids clothing, footwear collection available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very good store for men’s fashion wear along with kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Comfortable footwear, fashionable men’s garments, kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent shop for buying men’s shirts, trousers, kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Quality clothing store for men’s fashion along with kids wear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Nice fashion collection for men along with stylish kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very impressive clothing store for men’s garments, kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Latest designs in men’s fashion along with beautiful kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Affordable fashion destination for men’s garments, kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Premium quality clothing store for men along with children fashion wear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Good store for men’s fashion shopping along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Modern designs in men’s garments along with stylish kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very nice clothing shop for men’s wear along with kids fashion dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Highly recommended shop for men’s fashion shopping along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great clothing store for men’s shirts, jeans, kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Best shop for fashionable men’s garments along with children clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Wonderful store for men’s fashion wear along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent fashion destination for men’s garments along with children dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Affordable clothing shop for men’s wear along with kids fashion outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very good fashion collection for men’s garments along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Impressive store for men’s clothing shopping along with kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Quality fashion store for men’s garments along with children dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Fantastic clothing store for men’s fashion wear along with kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Nice shop for buying men’s shirts, jeans, kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Stylish fashion collection for men’s garments along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent shopping place for men’s clothing along with kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great clothing shop for men’s fashion wear along with kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Best fashion destination for men’s clothing, stylish kids wear, comfortable shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad, collection always updated",
+"Great variety of men’s shirts, jeans, kids outfits, footwear available at Style World by Groom Land Gandhi Nagar Ghaziabad, perfect shop for family fashion shopping",
+"Premium quality fabrics used in men’s garments, beautiful children clothing, durable footwear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Wonderful store for men’s fashion clothing, stylish kids dresses, modern footwear collection available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very impressive range of men’s outfits, children clothing, fashionable shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent clothing store in Gandhi Nagar Ghaziabad for men’s garments, kids fashion wear, footwear collection available at Style World by Groom Land",
+"Nice shopping place for men’s shirts, trousers, kids clothing, comfortable shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Highly recommended shop for men’s clothing, stylish children dresses, durable footwear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Fantastic collection of men’s fashion wear, kids outfits, shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad, prices very reasonable",
+"Trendy fashion garments for men along with cute kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Latest fashion styles in men’s clothing, kids dresses, footwear collection available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Affordable men’s garments, stylish children clothing, comfortable shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent shopping experience for men’s clothing, kids fashion wear, shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Nice clothing collection for men’s shirts, jeans, children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Stylish fashion store for men’s garments, kids clothing, footwear collection available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Good quality clothing available for men along with beautiful kids dresses at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Perfect destination for buying men’s fashion wear, children clothing, shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great clothing store with excellent variety of men’s outfits, kids dresses, footwear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Fashion lovers can find amazing men’s garments, kids outfits, shoes at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Affordable fashion collection for men’s clothing along with children dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent shop for trendy men’s shirts, stylish kids outfits, comfortable shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very good clothing store for men’s fashion wear, kids clothing collection available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Wonderful collection of men’s jeans, shirts, children dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Modern fashion garments for men along with stylish kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Quality clothing shop for men’s fashion wear, kids outfits, footwear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Nice shopping destination for men’s garments, kids dresses, shoes available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Beautiful fashion collection for men’s clothing along with kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Best shop for buying men’s stylish shirts, kids clothing, footwear available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Trendy clothing store for men’s fashion garments along with kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great fashion store with modern designs in men’s clothing along with kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very impressive store for men’s garments, children clothing, footwear collection available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Good quality clothing available for men’s fashion along with children outfits at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Perfect clothing shop for men’s garments, stylish kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent fashion garments for men along with children clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Affordable shopping place for men’s clothing along with kids fashion outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Fantastic clothing shop for men’s garments, kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great clothing store with stylish men’s garments along with children dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Modern fashion store for men’s shirts, trousers, kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent shop for fashionable men’s clothing along with kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Best fashion destination for men’s garments along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very good clothing shop for men’s shirts, jeans, kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great variety of stylish men’s clothing along with children fashion outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Nice collection of men’s fashion wear along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Wonderful shopping experience for men’s garments along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Highly satisfying clothing store for men’s garments along with kids fashion dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Premium fashion store for men’s garments along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Affordable clothing shop for men’s fashion wear along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Stylish collection of men’s garments along with kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent store for men’s clothing along with kids fashion outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Trendy fashion shop for men’s garments along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Nice store for men’s shirts, trousers, kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Best clothing shop for men’s fashion garments along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great fashion clothing store for men’s garments along with kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Very impressive clothing collection for men along with kids outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Fantastic shopping place for men’s fashion garments along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Wonderful clothing store for men’s garments along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Affordable fashion clothing shop for men’s garments along with kids dresses available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Great fashion collection for men’s garments along with kids clothing available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+"Excellent clothing shop for men’s garments along with children outfits available at Style World by Groom Land Gandhi Nagar Ghaziabad",
+];
+
+function randomReview(){
+
+const index=Math.floor(Math.random()*reviews.length);
+
+document.getElementById("reviewBox").value=reviews[index];
+
+}
+
+function changeReview(){
+
+randomReview();
+
+}
+
+function leaveReview(){
+
+const text=document.getElementById("reviewBox").value;
+
+navigator.clipboard.writeText(text);
+
+window.open("https://www.google.com/search?sca_esv=288d0459570a6d4e&biw=360&bih=712&sxsrf=ANbL-n6LR-qtn9ZEMf2Lh7ei4O68-4O3aQ:1773389840013&q=style+world+by+groom+land+ghaziabad+reviews&uds=ALYpb_lkO4k2M0y9NPTTAAtW-1_AZckqsp-MBBhOGo8tmRPCXGbbhiONbbRmzDL9kA0KKcovV4oP5_gG0E2zwI8Z_IBCNRCKPC0Rt43RyKDk2obGRyLv27NvnpvFbmp35kG1wov27Y4HPnnjY5eoSt7gP02Jgf2xsGAGEETtBJdpmUNns2XYzjB7azM6SD3kD71nC1t-F3Kds_PnZ3IDO4-rmkl3OCynEPPLeqCmMisbs_9-Gn3aauYHrEMYwUAJxURSdyObd75__iiF17oF4NQp5XFdqkPwDneN4ZJGmnnYGkZ6ftWRCvlfcgNiMyvoLtl81P6KJ7YpMZDooedHJOoeKRe49OjaNqBcJwlH17xTRMBQOUrv4obNfq59K8idnYqbfIyI7IOqmTf0kLM73TixYXgXQiH0IxWfEiX_o4SExsVxxBefq25MI29MVQpRKBRdNuJVKk4BsSUKCN4JEMuhgpz3tfKXp0cPj9Sl_IkwRtriQ6TNpvo&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOQ5QX8OYdfHewtp4lJIjxkNroqNQi5O0VgnBcF5ecegjqdm2j7DF7yTqJBvux6zClMRqI4BX6Ra11lTA9QiuIPPC55__NuBSpcjcnGXnEh1e9KjvNB9KgaKWwHEoJJsRDTfewBQ%3D&sa=X&ved=2ahUKEwjE_dj7t5yTAxW0U2wGHXEiJP8Qk8gLegQIHBAB&ictx=1&stq=1&cs=1&lei=EMizacQ1tKex4w_xxJD5Dw#ebo=1");
+
+}
+
+randomReview();
+
+</script>
+
+</body>
+
+</html>
